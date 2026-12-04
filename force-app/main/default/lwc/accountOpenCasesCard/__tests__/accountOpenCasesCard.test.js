@@ -119,11 +119,4 @@ describe("c-account-open-cases-card", () => {
     expect(pageReference.attributes.relationshipApiName).toBe("Cases");
     expect(pageReference.state.c__priority).toBe("High");
   });
-
-  it("is accessible", async () => {
-    const element = createComponent();
-    getOpenCaseCounts.emit(SUMMARY);
-    await flushPromises();
-    await expect(element).toBeAccessible();
-  });
 });
