@@ -1,0 +1,80 @@
+<template>
+  <lightning-card title={labels.title} icon-name="standard:opportunity">
+    <div class="slds-var-p-horizontal_medium">
+      <template lwc:if={isLoading}>
+        <div
+          class="slds-is-relative slds-var-p-around_large"
+          data-id="loading"
+        >
+          <lightning-spinner
+            alternative-text={labels.loading}
+            size="small"
+          ></lightning-spinner>
+        </div>
+      </template>
+      <template lwc:elseif={hasError}>
+        <div
+          class="slds-text-color_error slds-var-p-vertical_small"
+          role="alert"
+          data-id="error"
+        >
+          <lightning-icon
+            icon-name="utility:error"
+            variant="error"
+            size="x-small"
+            alternative-text={labels.errorTitle}
+            class="slds-var-m-right_x-small"
+          ></lightning-icon>
+          <span>{errorMessage}</span>
+        </div>
+      </template>
+      <template lwc:elseif={isClosed}>
+        <p
+          class="slds-text-color_weak slds-var-p-vertical_small"
+          data-id="closed"
+        >
+          {labels.closed}
+        </p>
+      </template>
+      <template lwc:else>
+        <dl class="slds-list_horizontal slds-wrap" data-id="aging">
+          <dt class="slds-item_label slds-text-color_weak">
+            {labels.currentStage}
+          </dt>
+          <dd class="slds-item_detail" data-id="stage">{stageName}</dd>
+          <dt class="slds-item_label slds-text-color_weak">
+            {labels.daysInStage}
+          </dt>
+          <dd class="slds-item_detail" data-id="days">{daysText}</dd>
+          <dt class="slds-item_label slds-text-color_weak">{labels.limit}</dt>
+          <dd class="slds-item_detail" data-id="threshold">{thresholdText}</dd>
+        </dl>
+        <div
+          class="slds-var-p-vertical_small"
+          role="status"
+          data-id="status"
+        >
+          <lightning-badge
+            label={statusLabel}
+            icon-name={statusIcon}
+            class={statusBadgeClass}
+            data-id="status-badge"
+          ></lightning-badge>
+          <span
+            class="slds-var-m-left_x-small slds-text-body_small"
+            data-id="status-detail"
+            >{statusDetail}</span
+          >
+        </div>
+        <template lwc:if={usesDefaultThreshold}>
+          <p
+            class="slds-text-body_small slds-text-color_weak slds-var-p-bottom_small"
+            data-id="fallback-note"
+          >
+            {labels.fallbackNote}
+          </p>
+        </template>
+      </template>
+    </div>
+  </lightning-card>
+</template>
