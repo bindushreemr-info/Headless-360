@@ -14,6 +14,47 @@ jest.mock(
   { virtual: true }
 );
 
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_Title",
+  () => ({ default: "Open Cases" }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_Loading",
+  () => ({ default: "Loading open cases" }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_Empty",
+  () => ({ default: "No open cases" }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_ErrorTitle",
+  () => ({ default: "Error" }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_GenericError",
+  () => ({ default: "Unable to load open cases." }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_Total",
+  () => ({ default: "Total" }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_Other",
+  () => ({ default: "Other priority" }),
+  { virtual: true }
+);
+jest.mock(
+  "@salesforce/label/c.AccountOpenCases_ViewCases",
+  () => ({ default: "View {0} open {1} priority cases" }),
+  { virtual: true }
+);
+
 const ACCOUNT_ID = "001000000000001AAA";
 
 const SUMMARY = {
@@ -71,6 +112,7 @@ describe("c-account-open-cases-card", () => {
     expect(buttons[0].label).toBe("3");
     expect(buttons[1].label).toBe("2");
     expect(buttons[2].label).toBe("1");
+    expect(buttons[0].title).toBe("View 3 open High priority cases");
 
     const total = element.shadowRoot.querySelector('[data-id="total"]');
     expect(total.textContent).toBe("Total: 6");

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>AccountOpenCases_Title</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases card title</shortDescription>
+    <value>Open Cases</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_Loading</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases loading text</shortDescription>
+    <value>Loading open cases</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_Empty</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases empty state</shortDescription>
+    <value>No open cases</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_ErrorTitle</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases error icon text</shortDescription>
+    <value>Error</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_GenericError</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases generic error</shortDescription>
+    <value>Unable to load open cases.</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_Total</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases total label</shortDescription>
+    <value>Total</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_Other</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases other priority label</shortDescription>
+    <value>Other priority</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_ViewCases</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases button title</shortDescription>
+    <value>View {0} open {1} priority cases</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_ErrorMissingAccount</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases missing Account Id</shortDescription>
+    <value>An Account Id is required to load open cases.</value>
+  </labels>
+  <labels>
+    <fullName>AccountOpenCases_ErrorQueryFailed</fullName>
+    <categories>HEAD-13</categories>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>Account Open Cases query failure</shortDescription>
+    <value>Unable to load open cases. You may not have access to Cases.</value>
+  </labels>
+</CustomLabels>

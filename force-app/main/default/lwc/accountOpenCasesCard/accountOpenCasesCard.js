@@ -1,6 +1,14 @@
 import { LightningElement, api, wire } from "lwc";
 import { NavigationMixin } from "lightning/navigation";
 import getOpenCaseCounts from "@salesforce/apex/AccountOpenCasesController.getOpenCaseCounts";
+import titleLabel from "@salesforce/label/c.AccountOpenCases_Title";
+import loadingLabel from "@salesforce/label/c.AccountOpenCases_Loading";
+import emptyLabel from "@salesforce/label/c.AccountOpenCases_Empty";
+import errorTitleLabel from "@salesforce/label/c.AccountOpenCases_ErrorTitle";
+import genericErrorLabel from "@salesforce/label/c.AccountOpenCases_GenericError";
+import totalLabel from "@salesforce/label/c.AccountOpenCases_Total";
+import otherLabel from "@salesforce/label/c.AccountOpenCases_Other";
+import viewCasesLabel from "@salesforce/label/c.AccountOpenCases_ViewCases";
 
 const PRIORITIES = [
   { priority: "High", field: "highCount" },
@@ -9,14 +17,22 @@ const PRIORITIES = [
 ];
 
 const LABELS = {
-  title: "Open Cases",
-  loading: "Loading open cases",
-  empty: "No open cases",
-  errorTitle: "Error",
-  genericError: "Unable to load open cases.",
-  total: "Total",
-  other: "Other priority"
+  title: titleLabel,
+  loading: loadingLabel,
+  empty: emptyLabel,
+  errorTitle: errorTitleLabel,
+  genericError: genericErrorLabel,
+  total: totalLabel,
+  other: otherLabel,
+  viewCases: viewCasesLabel
 };
+
+function formatLabel(template, ...values) {
+  return values.reduce(
+    (text, value, index) => text.replace(`{${index}}`, value),
+    template
+  );
+}
 
 export default class AccountOpenCasesCard extends NavigationMixin(
   LightningElement
@@ -87,7 +103,7 @@ export default class AccountOpenCasesCard extends NavigationMixin(
         count,
         countLabel: String(count),
         isDisabled: count === 0,
-        ariaLabel: `View ${count} open ${priority} priority cases`
+        ariaLabel: formatLabel(LABELS.viewCases, count, priority)
       };
     });
   }
@@ -112,6 +128,7 @@ export default class AccountOpenCasesCard extends NavigationMixin(
     const priority = event.target.dataset.priority;
     // Lightning list views cannot be filtered dynamically by URL, so open the
     // Account's Cases related list (already filtered to this Account).
+    // c__priority is passed for future use; the related list does not apply it.
     this[NavigationMixin.Navigate]({
       type: "standard__recordRelationshipPage",
       attributes: {

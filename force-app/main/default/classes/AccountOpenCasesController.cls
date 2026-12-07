@@ -12,9 +12,9 @@ public with sharing class AccountOpenCasesController {
   private static final String PRIORITY_LOW = 'Low';
 
   @TestVisible
-  private static final String ERROR_MISSING_ACCOUNT = 'An Account Id is required to load open cases.';
+  private static final String ERROR_MISSING_ACCOUNT = System.Label.AccountOpenCases_ErrorMissingAccount;
   @TestVisible
-  private static final String ERROR_QUERY_FAILED = 'Unable to load open cases. You may not have access to Cases.';
+  private static final String ERROR_QUERY_FAILED = System.Label.AccountOpenCases_ErrorQueryFailed;
 
   /**
    * @description Returns open Case counts (IsClosed = false) for an Account,
